@@ -1,0 +1,1720 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SWEET BERRIES | سويت بيريز — بودينق الفرنش توست والترافيل</title>
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Cinzel, Cormorant Garamond, Amiri, Aref Ruqaa, IBM Plex Sans Arabic, Tajawal -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Aref+Ruqaa:wght@400;700&family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Tajawal:wght@400;500;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            aubergine: {
+              deep: '#231126',
+              card: '#2D1631',
+              elevated: '#381C3E',
+            },
+            linen: {
+              warm: '#F6F3EE',
+              border: 'rgba(232, 220, 203, 0.18)',
+            },
+            alabaster: '#FAF8F5',
+            champagne: {
+              text: '#D4C8D8',
+              gold: '#C8A97E',
+            },
+            mauve: '#8E4A6B',
+          },
+          fontFamily: {
+            enDisplay: ['"Cinzel"', '"Cormorant Garamond"', 'Georgia', 'serif'],
+            enBody: ['"Cormorant Garamond"', '"IBM Plex Sans Arabic"', 'serif'],
+            arDisplay: ['"Aref Ruqaa"', '"Amiri"', 'serif'],
+            arBody: ['"IBM Plex Sans Arabic"', '"Tajawal"', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Royal Berry Velvet & Artisanal Linen custom styling */
+    :root {
+      --bg-primary: #231126;
+      --bg-secondary: #2D1631;
+      --bg-elevated: #381C3E;
+      --linen-warm: #F6F3EE;
+      --text-alabaster: #FAF8F5;
+      --text-champagne: #D4C8D8;
+      --accent-gold: #C8A97E;
+      --accent-mauve: #8E4A6B;
+      --border-hairline: rgba(232, 220, 203, 0.18);
+      --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-primary);
+      color: var(--text-alabaster);
+    }
+
+    body {
+      background:
+        radial-gradient(circle at 50% 0%, rgba(142, 74, 107, 0.22) 0%, rgba(35, 17, 38, 0) 58%),
+        radial-gradient(circle at 85% 25%, rgba(200, 169, 126, 0.08) 0%, transparent 45%),
+        linear-gradient(180deg, #231126 0%, #29132D 48%, #1E0E21 100%);
+      min-height: 100vh;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* Subtle CSS-generated woven linen paper grain overlay */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0.045;
+      background-image:
+        repeating-linear-gradient(
+          0deg,
+          rgba(250, 248, 245, 0.75) 0px,
+          rgba(250, 248, 245, 0.75) 1px,
+          transparent 1px,
+          transparent 4px
+        ),
+        repeating-linear-gradient(
+          90deg,
+          rgba(200, 169, 126, 0.75) 0px,
+          rgba(200, 169, 126, 0.75) 1px,
+          transparent 1px,
+          transparent 5px
+        );
+    }
+
+    /* Raw linen card surface with delicate weave */
+    .linen-card-texture {
+      background-color: var(--linen-warm);
+      background-image:
+        repeating-linear-gradient(
+          0deg,
+          rgba(35, 17, 38, 0.025) 0px,
+          rgba(35, 17, 38, 0.025) 1px,
+          transparent 1px,
+          transparent 4px
+        ),
+        repeating-linear-gradient(
+          90deg,
+          rgba(35, 17, 38, 0.025) 0px,
+          rgba(35, 17, 38, 0.025) 1px,
+          transparent 1px,
+          transparent 4px
+        );
+    }
+
+    /* Translucent plum glass card */
+    .plum-glass {
+      background: rgba(45, 22, 49, 0.85);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--border-hairline);
+    }
+
+    /* Editorial dotted/hairline leader line between title and price */
+    .menu-leader {
+      flex: 1 1 auto;
+      min-width: 1.25rem;
+      border-bottom: 1px dotted rgba(200, 169, 126, 0.36);
+      transform: translateY(-0.32em);
+      margin-inline: 0.65rem;
+      transition: border-color 0.3s var(--ease-editorial);
+    }
+
+    .menu-row:hover .menu-leader {
+      border-bottom-color: rgba(200, 169, 126, 0.8);
+    }
+
+    .menu-row {
+      transition: transform 0.32s var(--ease-editorial), border-color 0.32s var(--ease-editorial), background-color 0.32s var(--ease-editorial);
+    }
+
+    .menu-row:hover {
+      transform: translateY(-2px);
+      border-color: rgba(200, 169, 126, 0.45);
+      background: rgba(56, 28, 62, 0.92);
+    }
+
+    @keyframes editorialFadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .animate-editorial-item {
+      animation: editorialFadeUp 0.55s var(--ease-editorial) both;
+    }
+
+    /* Drawer backdrop & slide-over panel transitions */
+    .drawer-backdrop {
+      transition: opacity 0.35s var(--ease-editorial);
+    }
+
+    .drawer-panel {
+      transition: transform 0.42s var(--ease-editorial);
+    }
+
+    html[dir="rtl"] .drawer-panel.is-closed {
+      transform: translateX(-100%);
+    }
+
+    html[dir="ltr"] .drawer-panel.is-closed {
+      transform: translateX(100%);
+    }
+
+    .drawer-panel.is-open {
+      transform: translateX(0);
+    }
+
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 7px;
+      height: 7px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #1B0C1E;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(200, 169, 126, 0.32);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(200, 169, 126, 0.55);
+    }
+  </style>
+</head>
+<body class="font-arBody text-alabaster selection:bg-mauve selection:text-alabaster">
+
+  <!-- Top Cloud Kitchen Status Bar -->
+  <div class="relative z-20 border-b border-linen-border bg-[#1B0C1E]/90 backdrop-blur-sm">
+    <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2 px-4 py-2.5 text-xs sm:px-6 sm:text-sm">
+      <div class="flex items-center gap-2 text-champagne-text">
+        <span class="inline-block h-2 w-2 rounded-full bg-champagne-gold animate-pulse" aria-hidden="true"></span>
+        <span data-i18n="topStatus">مطبخ سحابي للطلب المسبق والتوصيل في أبها وخميس مشيط</span>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <button
+          id="langToggleBtn"
+          type="button"
+          class="inline-flex items-center gap-1.5 rounded-full border border-champagne-gold/40 bg-aubergine-card px-3.5 py-1 text-xs font-medium text-champagne-gold transition hover:border-champagne-gold hover:bg-aubergine-elevated active:scale-95"
+          aria-label="Switch Language"
+        >
+          <span id="langToggleLabel">English (EN)</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Editorial Header with Brand Emblem & Vintage SVG Corner Flourishes -->
+  <header class="relative z-20 mx-auto max-w-5xl px-4 pt-8 pb-6 sm:px-6 sm:pt-12 sm:pb-10">
+    <div class="relative rounded-2xl border border-champagne-gold/30 bg-aubergine-card/65 px-5 py-8 shadow-2xl sm:px-10 sm:py-12">
+
+      <!-- Top-Right Vintage Botanical / Filigree SVG Corner Flourish -->
+      <svg
+        class="pointer-events-none absolute top-3 right-3 h-12 w-12 text-champagne-gold/65 sm:top-4 sm:right-4 sm:h-16 sm:w-16"
+        viewBox="0 0 80 80"
+        fill="none"
+        aria-hidden="true"
+      >
+        <path
+          d="M74 6 H38 C19.5 6 6 19.5 6 38 V74"
+          stroke="currentColor"
+          stroke-width="1.25"
+          stroke-linecap="round"
+        />
+        <path
+          d="M64 14 C44 14 31 20 23 28 C17 34 14 45 14 64"
+          stroke="currentColor"
+          stroke-width="1"
+          stroke-dasharray="2 2"
+        />
+        <path
+          d="M46 14 C38 14 33 19 33 26 C33 31 37 34 42 33 C46 32 48 28 46 25"
+          stroke="currentColor"
+          stroke-width="1.1"
+          fill="none"
+        />
+        <path
+          d="M14 46 C14 38 19 33 26 33 C31 33 34 37 33 42 C32 46 28 48 25 46"
+          stroke="currentColor"
+          stroke-width="1.1"
+          fill="none"
+        />
+        <circle cx="74" cy="6" r="2.2" fill="currentColor" />
+        <circle cx="6" cy="74" r="2.2" fill="currentColor" />
+        <path
+          d="M52 8 C55 4 60 4 62 8 C60 11 55 11 52 8 Z"
+          fill="currentColor"
+          fill-opacity="0.7"
+        />
+      </svg>
+
+      <!-- Top-Left Vintage Botanical / Filigree SVG Corner Flourish -->
+      <svg
+        class="pointer-events-none absolute top-3 left-3 h-12 w-12 -scale-x-100 text-champagne-gold/65 sm:top-4 sm:left-4 sm:h-16 sm:w-16"
+        viewBox="0 0 80 80"
+        fill="none"
+        aria-hidden="true"
+      >
+        <path
+          d="M74 6 H38 C19.5 6 6 19.5 6 38 V74"
+          stroke="currentColor"
+          stroke-width="1.25"
+          stroke-linecap="round"
+        />
+        <path
+          d="M64 14 C44 14 31 20 23 28 C17 34 14 45 14 64"
+          stroke="currentColor"
+          stroke-width="1"
+          stroke-dasharray="2 2"
+        />
+        <path
+          d="M46 14 C38 14 33 19 33 26 C33 31 37 34 42 33 C46 32 48 28 46 25"
+          stroke="currentColor"
+          stroke-width="1.1"
+          fill="none"
+        />
+        <path
+          d="M14 46 C14 38 19 33 26 33 C31 33 34 37 33 42 C32 46 28 48 25 46"
+          stroke="currentColor"
+          stroke-width="1.1"
+          fill="none"
+        />
+        <circle cx="74" cy="6" r="2.2" fill="currentColor" />
+        <circle cx="6" cy="74" r="2.2" fill="currentColor" />
+        <path
+          d="M52 8 C55 4 60 4 62 8 C60 11 55 11 52 8 Z"
+          fill="currentColor"
+          fill-opacity="0.7"
+        />
+      </svg>
+
+      <!-- Bottom-Right Vintage Botanical / Filigree SVG Corner Flourish -->
+      <svg
+        class="pointer-events-none absolute right-3 bottom-3 h-12 w-12 -scale-y-100 text-champagne-gold/65 sm:right-4 sm:bottom-4 sm:h-16 sm:w-16"
+        viewBox="0 0 80 80"
+        fill="none"
+        aria-hidden="true"
+      >
+        <path
+          d="M74 6 H38 C19.5 6 6 19.5 6 38 V74"
+          stroke="currentColor"
+          stroke-width="1.25"
+          stroke-linecap="round"
+        />
+        <path
+          d="M64 14 C44 14 31 20 23 28 C17 34 14 45 14 64"
+          stroke="currentColor"
+          stroke-width="1"
+          stroke-dasharray="2 2"
+        />
+        <circle cx="74" cy="6" r="2.2" fill="currentColor" />
+        <circle cx="6" cy="74" r="2.2" fill="currentColor" />
+      </svg>
+
+      <!-- Bottom-Left Vintage Botanical / Filigree SVG Corner Flourish -->
+      <svg
+        class="pointer-events-none absolute bottom-3 left-3 h-12 w-12 scale-x-[-1] scale-y-[-1] text-champagne-gold/65 sm:bottom-4 sm:left-4 sm:h-16 sm:w-16"
+        viewBox="0 0 80 80"
+        fill="none"
+        aria-hidden="true"
+      >
+        <path
+          d="M74 6 H38 C19.5 6 6 19.5 6 38 V74"
+          stroke="currentColor"
+          stroke-width="1.25"
+          stroke-linecap="round"
+        />
+        <path
+          d="M64 14 C44 14 31 20 23 28 C17 34 14 45 14 64"
+          stroke="currentColor"
+          stroke-width="1"
+          stroke-dasharray="2 2"
+        />
+        <circle cx="74" cy="6" r="2.2" fill="currentColor" />
+        <circle cx="6" cy="74" r="2.2" fill="currentColor" />
+      </svg>
+
+      <!-- Center Brand Emblem Block -->
+      <div class="flex flex-col items-center text-center">
+        <div class="linen-card-texture relative w-full max-w-md rounded-xl border border-champagne-gold/70 px-6 py-6 text-[#1A0D1C] shadow-[0_14px_35px_rgba(0,0,0,0.45)] sm:px-9 sm:py-7">
+          <div class="pointer-events-none absolute inset-2 rounded-lg border border-[#1A0D1C]/20"></div>
+
+          <!-- Inline SVG Brand Emblem: SWEET BERRIES — FRENCH TOAST PUDDING -->
+          <svg
+            class="mx-auto h-auto w-full max-w-[330px]"
+            viewBox="0 0 420 128"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+            role="img"
+            aria-label="SWEET BERRIES — FRENCH TOAST PUDDING"
+          >
+            <!-- Top Berry Ornament -->
+            <circle cx="210" cy="14" r="3.4" fill="#8E4A6B" />
+            <path d="M210 11 C212 7 216 7 217 10" stroke="#1A0D1C" stroke-width="1.25" stroke-linecap="round" />
+
+            <!-- Stencil-Inspired Editorial Display Title -->
+            <text
+              x="210"
+              y="62"
+              text-anchor="middle"
+              fill="#170A19"
+              font-family="'Cinzel', 'Cormorant Garamond', Georgia, serif"
+              font-size="37"
+              font-weight="600"
+              letter-spacing="5.5"
+            >
+              SWEET BERRIES
+            </text>
+
+            <!-- Delicate Hairline Divider with Berry Accent -->
+            <line x1="36" y1="81" x2="196" y2="81" stroke="#170A19" stroke-width="1.15" />
+            <circle cx="210" cy="81" r="2.6" fill="#8E4A6B" />
+            <line x1="224" y1="81" x2="384" y2="81" stroke="#170A19" stroke-width="1.15" />
+
+            <!-- Tagline -->
+            <text
+              x="210"
+              y="105"
+              text-anchor="middle"
+              fill="#2B152E"
+              font-family="'Cinzel', 'Cormorant Garamond', Georgia, serif"
+              font-size="13.5"
+              font-weight="500"
+              letter-spacing="5.2"
+            >
+              FRENCH TOAST PUDDING
+            </text>
+          </svg>
+        </div>
+
+        <p
+          id="heroArabicTitle"
+          class="mt-5 font-arDisplay text-2xl text-alabaster sm:text-3xl"
+        >
+          سويت بيريز — بودينق الفرنش توست والترافيل الفاخرة
+        </p>
+        <p
+          data-i18n="heroSubtitle"
+          class="mt-2 max-w-2xl text-sm leading-relaxed text-champagne-text sm:text-base"
+        >
+          قائمة مختارة بعناية تُحضّر للطلب المسبق والتوصيل في أبها وخميس مشيط بنكهات متوازنة وقوام غني.
+        </p>
+      </div>
+    </div>
+  </header>
+
+  <!-- Interactive Category & Group-Size Filter Bar -->
+  <section aria-label="Menu Filters" class="relative z-20 mx-auto max-w-5xl px-4 pb-6 sm:px-6">
+    <div class="plum-glass flex flex-col justify-between gap-4 rounded-2xl p-4 sm:flex-row sm:items-center sm:px-6">
+      <div class="flex flex-wrap items-center gap-2" role="group" aria-label="Category Filter">
+        <button
+          type="button"
+          data-filter-category="all"
+          class="filter-cat-btn rounded-full border border-champagne-gold bg-champagne-gold px-4 py-2 text-xs font-semibold text-[#1B0C1E] transition sm:text-sm"
+        >
+          <span data-i18n="catAll">الكل</span>
+        </button>
+        <button
+          type="button"
+          data-filter-category="puddings"
+          class="filter-cat-btn rounded-full border border-linen-border bg-aubergine-elevated/60 px-4 py-2 text-xs font-medium text-alabaster transition hover:border-champagne-gold/60 sm:text-sm"
+        >
+          <span data-i18n="catPuddings">بودينق</span>
+        </button>
+        <button
+          type="button"
+          data-filter-category="trifles"
+          class="filter-cat-btn rounded-full border border-linen-border bg-aubergine-elevated/60 px-4 py-2 text-xs font-medium text-alabaster transition hover:border-champagne-gold/60 sm:text-sm"
+        >
+          <span data-i18n="catTrifles">ترافيل</span>
+        </button>
+      </div>
+
+      <div class="flex items-center justify-between gap-3 sm:justify-end">
+        <button
+          id="gatheringsFilterBtn"
+          type="button"
+          aria-pressed="false"
+          class="inline-flex items-center gap-2 rounded-full border border-linen-border bg-aubergine-elevated/60 px-4 py-2 text-xs font-medium text-champagne-text transition hover:border-champagne-gold/70 hover:text-alabaster sm:text-sm"
+        >
+          <span id="gatheringsDot" class="inline-block h-2 w-2 rounded-full bg-mauve"></span>
+          <span data-i18n="filterGatherings">جمعات (+٨ أشخاص)</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Editorial Menu Sections -->
+  <main class="relative z-20 mx-auto max-w-5xl space-y-12 px-4 pb-28 sm:px-6 sm:pb-24">
+    <!-- Category 1: Puddings -->
+    <section id="section-puddings" class="space-y-5">
+      <div class="flex items-end justify-between border-b border-champagne-gold/25 pb-3">
+        <div>
+          <span class="text-xs tracking-widest text-champagne-gold uppercase" data-i18n="puddingsKicker">
+            صواني البودينق المخبوزة بعناية
+          </span>
+          <h2 class="mt-1 font-arDisplay text-2xl text-alabaster sm:text-3xl" data-i18n="catPuddingsHeading">
+            البودينق
+          </h2>
+        </div>
+        <span id="puddingsCountBadge" class="text-xs text-champagne-text sm:text-sm"></span>
+      </div>
+
+      <div id="puddingsList" class="grid grid-cols-1 gap-4"></div>
+    </section>
+
+    <!-- Category 2: Trifles -->
+    <section id="section-trifles" class="space-y-5">
+      <div class="flex items-end justify-between border-b border-champagne-gold/25 pb-3">
+        <div>
+          <span class="text-xs tracking-widest text-champagne-gold uppercase" data-i18n="triflesKicker">
+            طبقات غنية للضيافة والجمعات
+          </span>
+          <h2 class="mt-1 font-arDisplay text-2xl text-alabaster sm:text-3xl" data-i18n="catTriflesHeading">
+            الترافيل
+          </h2>
+        </div>
+        <span id="triflesCountBadge" class="text-xs text-champagne-text sm:text-sm"></span>
+      </div>
+
+      <div id="triflesList" class="grid grid-cols-1 gap-4"></div>
+    </section>
+
+    <!-- Empty Filter State -->
+    <div
+      id="emptyFilterState"
+      class="hidden rounded-2xl border border-linen-border bg-aubergine-card/80 p-8 text-center"
+    >
+      <p class="text-base text-champagne-text" data-i18n="noItemsMatch">
+        لا توجد أصناف مطابقة للفلتر المحدد حالياً.
+      </p>
+      <button
+        id="resetFiltersBtn"
+        type="button"
+        class="mt-4 rounded-full border border-champagne-gold/60 bg-aubergine-elevated px-5 py-2 text-xs font-medium text-champagne-gold transition hover:bg-champagne-gold hover:text-[#1B0C1E]"
+        data-i18n="resetFilters"
+      >
+        عرض جميع الأصناف
+      </button>
+    </div>
+
+    <!-- Cloud Kitchen & Location Info Card -->
+    <section aria-labelledby="locationHeading" class="pt-2">
+      <div class="rounded-2xl border border-champagne-gold/30 bg-aubergine-card/90 p-6 shadow-xl sm:p-8">
+        <div class="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-center">
+          <div class="space-y-3 lg:col-span-8">
+            <span class="inline-block rounded-full border border-champagne-gold/35 bg-aubergine-elevated px-3.5 py-1 text-xs font-medium text-champagne-gold" data-i18n="kitchenBadge">
+              مطبخ سحابي • طلب مسبق وتوصيل
+            </span>
+            <h2 id="locationHeading" class="font-arDisplay text-2xl text-alabaster sm:text-3xl" data-i18n="locationTitle">
+              نخدمكم في أبها وخميس مشيط
+            </h2>
+            <p class="text-sm leading-relaxed text-champagne-text sm:text-base" data-i18n="locationDesc">
+              سويت بيريز مطبخ سحابي متخصص في تحضير بودينق الفرنش توست والترافيل للطلبات المسبقة والتوصيل المباشر داخل أبها وخميس مشيط. لا يتوفر لدينا جلسات داخلية، ويتم تأكيد وتنسيق الطلبات عبر الواتساب.
+            </p>
+          </div>
+
+          <div class="flex flex-col justify-between gap-3 rounded-xl border border-linen-border bg-[#1E0E21]/85 p-5 lg:col-span-4">
+            <div>
+              <span class="text-xs text-champagne-text" data-i18n="conciergeLabel">رقم الطلب والواتساب</span>
+              <div class="mt-1 flex items-center justify-between gap-2">
+                <span class="font-mono text-lg font-semibold tracking-wider text-alabaster" dir="ltr">
+                  0502577666
+                </span>
+                <button
+                  id="copyPhoneBtn"
+                  type="button"
+                  class="rounded-lg border border-champagne-gold/50 bg-aubergine-card px-3 py-1.5 text-xs font-medium text-champagne-gold transition hover:border-champagne-gold hover:bg-champagne-gold hover:text-[#1B0C1E] active:scale-95"
+                  data-i18n="copyNumber"
+                >
+                  نسخ الرقم
+                </button>
+              </div>
+            </div>
+            <a
+              href="https://wa.me/966502577666"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-champagne-gold px-4 py-2.5 text-xs font-bold text-[#1B0C1E] transition hover:bg-[#d8bc93] sm:text-sm"
+              data-i18n="directWhatsapp"
+            >
+              تواصل مباشر عبر الواتساب
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Official Social Links Footer -->
+  <footer class="relative z-20 border-t border-linen-border bg-[#190A1C]/95 py-10">
+    <div class="mx-auto flex max-w-5xl flex-col items-center justify-between gap-6 px-4 text-center sm:flex-row sm:px-6 sm:text-start">
+      <div>
+        <p class="font-enDisplay text-base tracking-[0.22em] text-alabaster">SWEET BERRIES</p>
+        <p class="mt-1 text-xs text-champagne-text" data-i18n="footerRights">
+          أبها • خميس مشيط — جميع الحقوق محفوظة © سويت بيريز
+        </p>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3" dir="ltr">
+        <a
+          href="https://wa.me/966502577666"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2 rounded-full border border-linen-border bg-aubergine-card/80 px-3.5 py-2 text-xs text-alabaster transition hover:border-champagne-gold hover:text-champagne-gold"
+          aria-label="WhatsApp 0502577666"
+        >
+          <span class="font-semibold text-champagne-gold">WA</span>
+          <span>0502577666</span>
+        </a>
+
+        <a
+          href="https://instagram.com/sweet_berries66"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2 rounded-full border border-linen-border bg-aubergine-card/80 px-3.5 py-2 text-xs text-alabaster transition hover:border-champagne-gold hover:text-champagne-gold"
+          aria-label="Instagram @sweet_berries66"
+        >
+          <span class="font-semibold text-champagne-gold">IG</span>
+          <span>@sweet_berries66</span>
+        </a>
+
+        <a
+          href="https://www.tiktok.com/@sweet_berries66"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2 rounded-full border border-linen-border bg-aubergine-card/80 px-3.5 py-2 text-xs text-alabaster transition hover:border-champagne-gold hover:text-champagne-gold"
+          aria-label="TikTok @sweet_berries66"
+        >
+          <span class="font-semibold text-champagne-gold">TT</span>
+          <span>@sweet_berries66</span>
+        </a>
+
+        <a
+          href="https://www.snapchat.com/add/Nehatbusiness"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2 rounded-full border border-linen-border bg-aubergine-card/80 px-3.5 py-2 text-xs text-alabaster transition hover:border-champagne-gold hover:text-champagne-gold"
+          aria-label="Snapchat @Nehatbusiness"
+        >
+          <span class="font-semibold text-champagne-gold">SC</span>
+          <span>@Nehatbusiness</span>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating Order Bag Trigger -->
+  <button
+    id="openBagBtn"
+    type="button"
+    class="fixed bottom-5 inset-x-4 z-30 mx-auto flex max-w-md items-center justify-between gap-4 rounded-full border border-champagne-gold/75 bg-linen-warm px-5 py-3.5 text-[#1A0D1C] shadow-[0_14px_35px_rgba(0,0,0,0.6)] transition hover:scale-[1.015] active:scale-[0.99] sm:inset-x-auto sm:bottom-6 sm:end-6 sm:mx-0 sm:max-w-none"
+    aria-label="Open Order Bag"
+  >
+    <div class="flex items-center gap-3">
+      <span
+        id="bagCountBadge"
+        class="inline-flex h-7 min-w-[1.75rem] items-center justify-center rounded-full bg-[#231126] px-2 text-xs font-bold text-champagne-gold"
+      >
+        0
+      </span>
+      <span class="text-sm font-bold" data-i18n="viewBag">سلة الطلب</span>
+    </div>
+
+    <div class="flex items-center gap-2 text-sm font-extrabold">
+      <span id="bagTotalAmount">٠</span>
+      <span data-i18n="currency">ريال</span>
+    </div>
+  </button>
+
+  <!-- Slide-Over WhatsApp Checkout Drawer -->
+  <div
+    id="bagDrawerBackdrop"
+    class="drawer-backdrop pointer-events-none fixed inset-0 z-40 bg-black/70 opacity-0"
+    aria-hidden="true"
+  ></div>
+
+  <aside
+    id="bagDrawer"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="drawerTitle"
+    class="drawer-panel is-closed fixed top-0 bottom-0 end-0 z-50 flex w-full max-w-lg flex-col border-s border-champagne-gold/30 bg-[#231126] text-alabaster shadow-2xl"
+  >
+    <div class="flex items-center justify-between border-b border-linen-border px-5 py-4 sm:px-6">
+      <div>
+        <h2 id="drawerTitle" class="font-arDisplay text-2xl text-alabaster" data-i18n="drawerTitle">
+          ملخص الطلب والواتساب
+        </h2>
+        <p class="text-xs text-champagne-text" data-i18n="drawerSubtitle">
+          راجع طلبك وأكمل بيانات التوصيل لإرساله مباشرة
+        </p>
+      </div>
+      <button
+        id="closeBagBtn"
+        type="button"
+        class="rounded-full border border-linen-border bg-aubergine-card px-3.5 py-1.5 text-xs font-medium text-champagne-text transition hover:border-champagne-gold hover:text-alabaster"
+        data-i18n="closeBtn"
+      >
+        إغلاق
+      </button>
+    </div>
+
+    <div class="flex-1 space-y-6 overflow-y-auto px-5 py-5 sm:px-6">
+      <div id="bagItemsContainer" class="space-y-3"></div>
+
+      <div
+        id="emptyBagNotice"
+        class="rounded-xl border border-dashed border-linen-border bg-aubergine-card/50 p-6 text-center text-sm text-champagne-text"
+        data-i18n="emptyBagText"
+      >
+        السلة فارغة حالياً. اختر أصناف البودينق أو الترافيل من القائمة للبدء.
+      </div>
+
+      <form id="whatsappCheckoutForm" class="space-y-4 rounded-2xl border border-linen-border bg-aubergine-card/80 p-4 sm:p-5">
+        <h3 class="text-sm font-bold text-champagne-gold" data-i18n="fulfillmentHeading">
+          بيانات التوصيل والطلب
+        </h3>
+
+        <div>
+          <label for="customerName" class="mb-1.5 block text-xs font-medium text-champagne-text" data-i18n="labelName">
+            الاسم *
+          </label>
+          <input
+            id="customerName"
+            name="customerName"
+            type="text"
+            required
+            class="w-full rounded-xl border border-linen-border bg-[#1B0C1E] px-3.5 py-2.5 text-sm text-alabaster placeholder-champagne-text/45 outline-none transition focus:border-champagne-gold"
+          />
+        </div>
+
+        <div>
+          <label for="customerCity" class="mb-1.5 block text-xs font-medium text-champagne-text" data-i18n="labelCity">
+            المدينة *
+          </label>
+          <select
+            id="customerCity"
+            name="customerCity"
+            class="w-full rounded-xl border border-linen-border bg-[#1B0C1E] px-3.5 py-2.5 text-sm text-alabaster outline-none transition focus:border-champagne-gold"
+          >
+            <option value="abha" data-i18n="cityAbha">أبها</option>
+            <option value="khamis" data-i18n="cityKhamis">خميس مشيط</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="customerDistrict" class="mb-1.5 block text-xs font-medium text-champagne-text" data-i18n="labelDistrict">
+            الحي *
+          </label>
+          <input
+            id="customerDistrict"
+            name="customerDistrict"
+            type="text"
+            required
+            class="w-full rounded-xl border border-linen-border bg-[#1B0C1E] px-3.5 py-2.5 text-sm text-alabaster placeholder-champagne-text/45 outline-none transition focus:border-champagne-gold"
+          />
+        </div>
+
+        <div>
+          <label for="deliveryPref" class="mb-1.5 block text-xs font-medium text-champagne-text" data-i18n="labelDeliveryPref">
+            وقت التوصيل المفضل
+          </label>
+          <select
+            id="deliveryPref"
+            name="deliveryPref"
+            class="w-full rounded-xl border border-linen-border bg-[#1B0C1E] px-3.5 py-2.5 text-sm text-alabaster outline-none transition focus:border-champagne-gold"
+          >
+            <option value="today" data-i18n="prefToday">توصيل اليوم</option>
+            <option value="preorder" data-i18n="prefPreorder">طلب مسبق لمناسبة</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="orderGeneralNote" class="mb-1.5 block text-xs font-medium text-champagne-text" data-i18n="labelGeneralNote">
+            ملاحظات إضافية (اختياري)
+          </label>
+          <textarea
+            id="orderGeneralNote"
+            name="orderGeneralNote"
+            rows="2"
+            class="w-full rounded-xl border border-linen-border bg-[#1B0C1E] px-3.5 py-2 text-sm text-alabaster placeholder-champagne-text/45 outline-none transition focus:border-champagne-gold"
+          ></textarea>
+        </div>
+
+        <p id="checkoutValidationMsg" class="hidden text-xs font-medium text-rose-300"></p>
+      </form>
+    </div>
+
+    <div class="border-t border-linen-border bg-[#1A0B1D] px-5 py-4 sm:px-6">
+      <div class="mb-3.5 flex items-center justify-between">
+        <span class="text-sm text-champagne-text" data-i18n="subtotalLabel">المجموع الفرعي</span>
+        <span class="text-lg font-extrabold text-champagne-gold">
+          <span id="drawerSubtotalValue">٠</span> <span data-i18n="currency">ريال</span>
+        </span>
+      </div>
+
+      <button
+        id="sendWhatsappOrderBtn"
+        type="button"
+        class="w-full rounded-xl bg-champagne-gold px-5 py-3.5 text-sm font-bold text-[#1B0C1E] shadow-lg transition hover:bg-[#d8be96] active:scale-[0.99]"
+        data-i18n="sendWhatsappBtn"
+      >
+        إرسال الطلب عبر الواتساب
+      </button>
+    </div>
+  </aside>
+
+  <!-- Toast Notification Banner -->
+  <div
+    id="toastBanner"
+    role="status"
+    aria-live="polite"
+    class="pointer-events-none fixed top-14 inset-x-4 z-[60] mx-auto max-w-sm translate-y-[-14px] rounded-xl border border-champagne-gold/50 bg-[#2D1631] px-4 py-3 text-center text-xs font-medium text-alabaster opacity-0 shadow-2xl transition-all duration-300"
+  ></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const WHATSAPP_NUMBER = '966502577666';
+      const DISPLAY_PHONE = '0502577666';
+
+      const MENU_ITEMS = [
+        {
+          id: 'ftp-small',
+          category: 'puddings',
+          priceSar: 45,
+          largeGathering: false,
+          ar: {
+            name: 'بودينق الفرنش توست (حجم صغير)',
+            serving: 'حجم صغير يكفي ٢-٤ أشخاص',
+            notePlaceholder: 'ملاحظة أو عبارة إهداء (اختياري)...',
+          },
+          en: {
+            name: 'French Toast Pudding (Small)',
+            serving: 'Small size, serves 2–4 people',
+            notePlaceholder: 'Gift message or prep note (optional)...',
+          },
+        },
+        {
+          id: 'ftp-medium',
+          category: 'puddings',
+          priceSar: 65,
+          largeGathering: true,
+          ar: {
+            name: 'بودينق الفرنش توست (حجم وسط)',
+            serving: 'حجم وسط يكفي ٦-٨ أشخاص',
+            notePlaceholder: 'ملاحظة أو عبارة إهداء (اختياري)...',
+          },
+          en: {
+            name: 'French Toast Pudding (Medium)',
+            serving: 'Medium size, serves 6–8 people',
+            notePlaceholder: 'Gift message or prep note (optional)...',
+          },
+        },
+        {
+          id: 'ftp-large',
+          category: 'puddings',
+          priceSar: 150,
+          largeGathering: true,
+          ar: {
+            name: 'بودينق الفرنش توست (حجم كبير)',
+            serving: 'حجم كبير يكفي ١٥-٢٠ شخص',
+            notePlaceholder: 'ملاحظة أو عبارة إهداء (اختياري)...',
+          },
+          en: {
+            name: 'French Toast Pudding (Large)',
+            serving: 'Large size, serves 15–20 people',
+            notePlaceholder: 'Gift message or prep note (optional)...',
+          },
+        },
+        {
+          id: 'choco-pudding',
+          category: 'puddings',
+          priceSar: 75,
+          largeGathering: false,
+          ar: {
+            name: 'بودينق الشوكولاتة',
+            serving: 'حجم واحد يكفي ٥-٧ أشخاص',
+            notePlaceholder: 'ملاحظة أو عبارة إهداء (اختياري)...',
+          },
+          en: {
+            name: 'Chocolate Pudding',
+            serving: 'One size, serves 5–7 people',
+            notePlaceholder: 'Gift message or prep note (optional)...',
+          },
+        },
+        {
+          id: 'choco-trifle',
+          category: 'trifles',
+          priceSar: 85,
+          largeGathering: true,
+          ar: {
+            name: 'ترافيل الشوكولاتة',
+            serving: 'حجم واحد يكفي ٨-١٠ أشخاص',
+            notePlaceholder: 'ملاحظة أو عبارة إهداء (اختياري)...',
+          },
+          en: {
+            name: 'Chocolate Trifle',
+            serving: 'One size, serves 8–10 people',
+            notePlaceholder: 'Gift message or prep note (optional)...',
+          },
+        },
+        {
+          id: 'baklava-trifle',
+          category: 'trifles',
+          priceSar: 85,
+          largeGathering: true,
+          ar: {
+            name: 'ترافيل البقلاوة',
+            serving: 'حجم واحد يكفي ٨-١٠ أشخاص',
+            notePlaceholder: 'ملاحظة أو عبارة إهداء (اختياري)...',
+          },
+          en: {
+            name: 'Baklava Trifle',
+            serving: 'One size, serves 8–10 people',
+            notePlaceholder: 'Gift message or prep note (optional)...',
+          },
+        },
+        {
+          id: 'mango-trifle',
+          category: 'trifles',
+          priceSar: 95,
+          largeGathering: true,
+          ar: {
+            name: 'ترافيل المانجو',
+            serving: 'حجم واحد يكفي ٨-١٠ أشخاص',
+            notePlaceholder: 'ملاحظة أو عبارة إهداء (اختياري)...',
+          },
+          en: {
+            name: 'Mango Trifle',
+            serving: 'One size, serves 8–10 people',
+            notePlaceholder: 'Gift message or prep note (optional)...',
+          },
+        },
+      ];
+
+      const I18N = {
+        ar: {
+          topStatus: 'مطبخ سحابي للطلب المسبق والتوصيل في أبها وخميس مشيط',
+          toggleBtn: 'English (EN)',
+          heroArabicTitle: 'سويت بيريز — بودينق الفرنش توست والترافيل الفاخرة',
+          heroSubtitle:
+            'قائمة مختارة بعناية تُحضّر للطلب المسبق والتوصيل في أبها وخميس مشيط بنكهات متوازنة وقوام غني.',
+          catAll: 'الكل',
+          catPuddings: 'بودينق',
+          catTrifles: 'ترافيل',
+          filterGatherings: 'جمعات (+٨ أشخاص)',
+          puddingsKicker: 'صواني البودينق المخبوزة بعناية',
+          catPuddingsHeading: 'البودينق',
+          triflesKicker: 'طبقات غنية للضيافة والجمعات',
+          catTriflesHeading: 'الترافيل',
+          noItemsMatch: 'لا توجد أصناف مطابقة للفلتر المحدد حالياً.',
+          resetFilters: 'عرض جميع الأصناف',
+          kitchenBadge: 'مطبخ سحابي • طلب مسبق وتوصيل',
+          locationTitle: 'نخدمكم في أبها وخميس مشيط',
+          locationDesc:
+            'سويت بيريز مطبخ سحابي متخصص في تحضير بودينق الفرنش توست والترافيل للطلبات المسبقة والتوصيل المباشر داخل أبها وخميس مشيط. لا يتوفر لدينا جلسات داخلية، ويتم تأكيد وتنسيق الطلبات عبر الواتساب.',
+          conciergeLabel: 'رقم الطلب والواتساب',
+          copyNumber: 'نسخ الرقم',
+          copiedToast: 'تم نسخ الرقم 0502577666 بنجاح',
+          directWhatsapp: 'تواصل مباشر عبر الواتساب',
+          footerRights: 'أبها • خميس مشيط — جميع الحقوق محفوظة © سويت بيريز',
+          viewBag: 'سلة الطلب',
+          currency: 'ريال',
+          addBtn: 'أضف',
+          removeBtn: 'حذف',
+          noteBtnShow: 'ملاحظة / إهداء',
+          noteBtnHide: 'إخفاء الملاحظة',
+          drawerTitle: 'ملخص الطلب والواتساب',
+          drawerSubtitle: 'راجع طلبك وأكمل بيانات التوصيل لإرساله مباشرة',
+          closeBtn: 'إغلاق',
+          emptyBagText: 'السلة فارغة حالياً. اختر أصناف البودينق أو الترافيل من القائمة للبدء.',
+          fulfillmentHeading: 'بيانات التوصيل والطلب',
+          labelName: 'الاسم *',
+          placeholderName: 'اكتب اسمك الكريم',
+          labelCity: 'المدينة *',
+          cityAbha: 'أبها',
+          cityKhamis: 'خميس مشيط',
+          labelDistrict: 'الحي *',
+          placeholderDistrict: 'مثال: المنهل، حي الموظفين، الموسى...',
+          labelDeliveryPref: 'وقت التوصيل المفضل',
+          prefToday: 'توصيل اليوم',
+          prefPreorder: 'طلب مسبق لمناسبة',
+          labelGeneralNote: 'ملاحظات إضافية (اختياري)',
+          placeholderGeneralNote: 'أي تعليمات للتوصيل أو المناسبة...',
+          subtotalLabel: 'المجموع الفرعي',
+          sendWhatsappBtn: 'إرسال الطلب عبر الواتساب',
+          errEmptyBag: 'يرجى إضافة صنف واحد على الأقل إلى السلة قبل إرسال الطلب.',
+          errMissingFields: 'يرجى إدخال الاسم والحي لإتمام طلب الواتساب.',
+          itemCountSuffix: (n) => `${formatNumber(n)} أصناف`,
+        },
+        en: {
+          topStatus: 'Cloud Kitchen — Delivery & Pre-Order in Abha & Khamis Mushait',
+          toggleBtn: 'عربي (AR)',
+          heroArabicTitle: 'SWEET BERRIES — Artisanal French Toast Pudding & Trifles',
+          heroSubtitle:
+            'Handcrafted trays prepared for pre-order and delivery across Abha & Khamis Mushait with rich textures and balanced notes.',
+          catAll: 'All',
+          catPuddings: 'Puddings',
+          catTrifles: 'Trifles',
+          filterGatherings: 'Gatherings (8+ people)',
+          puddingsKicker: 'BAKED SIGNATURE TRAYS',
+          catPuddingsHeading: 'Puddings',
+          triflesKicker: 'LAYERED DESSERTS FOR HOSTING',
+          catTriflesHeading: 'Trifles',
+          noItemsMatch: 'No menu items match the selected filter.',
+          resetFilters: 'Show All Items',
+          kitchenBadge: 'Cloud Kitchen • Delivery & Pre-Order',
+          locationTitle: 'Serving Abha & Khamis Mushait',
+          locationDesc:
+            'SWEET BERRIES is a dedicated cloud kitchen crafting French Toast Pudding and layered trifles for scheduled pre-orders and delivery in Abha and Khamis Mushait. Dine-in is not available; all orders are coordinated via WhatsApp.',
+          conciergeLabel: 'Order & WhatsApp Line',
+          copyNumber: 'Copy Number',
+          copiedToast: 'Copied 0502577666 to clipboard',
+          directWhatsapp: 'Message on WhatsApp',
+          footerRights: 'Abha • Khamis Mushait — SWEET BERRIES Cloud Kitchen',
+          viewBag: 'Order Bag',
+          currency: 'SAR',
+          addBtn: 'Add',
+          removeBtn: 'Remove',
+          noteBtnShow: 'Gift / Note',
+          noteBtnHide: 'Hide Note',
+          drawerTitle: 'Order Summary & WhatsApp',
+          drawerSubtitle: 'Review your items and enter delivery details to send via WhatsApp',
+          closeBtn: 'Close',
+          emptyBagText: 'Your order bag is empty. Add puddings or trifles from the menu to begin.',
+          fulfillmentHeading: 'Fulfillment & Delivery Details',
+          labelName: 'Customer Name *',
+          placeholderName: 'Enter your name',
+          labelCity: 'City *',
+          cityAbha: 'Abha',
+          cityKhamis: 'Khamis Mushait',
+          labelDistrict: 'Neighborhood / District *',
+          placeholderDistrict: 'e.g., Al Manhal, Al Muwaddafeen...',
+          labelDeliveryPref: 'Delivery Preference',
+          prefToday: 'Today',
+          prefPreorder: 'Scheduled Pre-Order',
+          labelGeneralNote: 'Additional Notes (Optional)',
+          placeholderGeneralNote: 'Delivery instructions or occasion details...',
+          subtotalLabel: 'Subtotal',
+          sendWhatsappBtn: 'Send Order via WhatsApp',
+          errEmptyBag: 'Please add at least one item to your bag before sending.',
+          errMissingFields: 'Please enter your name and neighborhood/district.',
+          itemCountSuffix: (n) => `${n} ${n === 1 ? 'item' : 'items'}`,
+        },
+      };
+
+      const state = {
+        lang: 'ar',
+        categoryFilter: 'all',
+        gatheringsOnly: false,
+        bag: {},
+        drawerOpen: false,
+      };
+
+      const dom = {
+        html: document.documentElement,
+        langToggleBtn: document.getElementById('langToggleBtn'),
+        langToggleLabel: document.getElementById('langToggleLabel'),
+        heroArabicTitle: document.getElementById('heroArabicTitle'),
+        gatheringsFilterBtn: document.getElementById('gatheringsFilterBtn'),
+        gatheringsDot: document.getElementById('gatheringsDot'),
+        resetFiltersBtn: document.getElementById('resetFiltersBtn'),
+        emptyFilterState: document.getElementById('emptyFilterState'),
+        sectionPuddings: document.getElementById('section-puddings'),
+        sectionTrifles: document.getElementById('section-trifles'),
+        puddingsList: document.getElementById('puddingsList'),
+        triflesList: document.getElementById('triflesList'),
+        puddingsCountBadge: document.getElementById('puddingsCountBadge'),
+        triflesCountBadge: document.getElementById('triflesCountBadge'),
+        bagCountBadge: document.getElementById('bagCountBadge'),
+        bagTotalAmount: document.getElementById('bagTotalAmount'),
+        drawerSubtotalValue: document.getElementById('drawerSubtotalValue'),
+        bagItemsContainer: document.getElementById('bagItemsContainer'),
+        emptyBagNotice: document.getElementById('emptyBagNotice'),
+        openBagBtn: document.getElementById('openBagBtn'),
+        closeBagBtn: document.getElementById('closeBagBtn'),
+        bagDrawer: document.getElementById('bagDrawer'),
+        bagDrawerBackdrop: document.getElementById('bagDrawerBackdrop'),
+        customerName: document.getElementById('customerName'),
+        customerCity: document.getElementById('customerCity'),
+        customerDistrict: document.getElementById('customerDistrict'),
+        deliveryPref: document.getElementById('deliveryPref'),
+        orderGeneralNote: document.getElementById('orderGeneralNote'),
+        checkoutValidationMsg: document.getElementById('checkoutValidationMsg'),
+        sendWhatsappOrderBtn: document.getElementById('sendWhatsappOrderBtn'),
+        copyPhoneBtn: document.getElementById('copyPhoneBtn'),
+        toastBanner: document.getElementById('toastBanner'),
+      };
+
+      function formatNumber(num) {
+        try {
+          return new Intl.NumberFormat(state.lang === 'ar' ? 'ar-SA' : 'en-US').format(num);
+        } catch (_err) {
+          return String(num);
+        }
+      }
+
+      let toastTimeout = null;
+      function showToast(message) {
+        if (!dom.toastBanner) return;
+        dom.toastBanner.textContent = message;
+        dom.toastBanner.classList.remove('opacity-0', 'translate-y-[-14px]');
+        dom.toastBanner.classList.add('opacity-100', 'translate-y-0');
+
+        clearTimeout(toastTimeout);
+        toastTimeout = setTimeout(() => {
+          dom.toastBanner.classList.remove('opacity-100', 'translate-y-0');
+          dom.toastBanner.classList.add('opacity-0', 'translate-y-[-14px]');
+        }, 2600);
+      }
+
+      function applyLanguage() {
+        const isAr = state.lang === 'ar';
+        const dict = I18N[state.lang];
+
+        dom.html.lang = isAr ? 'ar' : 'en';
+        dom.html.dir = isAr ? 'rtl' : 'ltr';
+
+        document.body.classList.toggle('font-arBody', isAr);
+        document.body.classList.toggle('font-enBody', !isAr);
+
+        if (dom.heroArabicTitle) {
+          dom.heroArabicTitle.textContent = dict.heroArabicTitle;
+          dom.heroArabicTitle.classList.toggle('font-arDisplay', isAr);
+          dom.heroArabicTitle.classList.toggle('font-enDisplay', !isAr);
+        }
+
+        if (dom.langToggleLabel) {
+          dom.langToggleLabel.textContent = dict.toggleBtn;
+        }
+
+        document.querySelectorAll('[data-i18n]').forEach((el) => {
+          const key = el.getAttribute('data-i18n');
+          if (dict[key] && typeof dict[key] === 'string') {
+            el.textContent = dict[key];
+          }
+        });
+
+        if (dom.customerName) dom.customerName.placeholder = dict.placeholderName;
+        if (dom.customerDistrict) dom.customerDistrict.placeholder = dict.placeholderDistrict;
+        if (dom.orderGeneralNote) dom.orderGeneralNote.placeholder = dict.placeholderGeneralNote;
+
+        const cityOptions = dom.customerCity ? dom.customerCity.options : [];
+        if (cityOptions[0]) cityOptions[0].textContent = dict.cityAbha;
+        if (cityOptions[1]) cityOptions[1].textContent = dict.cityKhamis;
+
+        const prefOptions = dom.deliveryPref ? dom.deliveryPref.options : [];
+        if (prefOptions[0]) prefOptions[0].textContent = dict.prefToday;
+        if (prefOptions[1]) prefOptions[1].textContent = dict.prefPreorder;
+
+        renderMenu();
+        renderBag();
+      }
+
+      function updateFilterButtonsUI() {
+        document.querySelectorAll('.filter-cat-btn').forEach((btn) => {
+          const cat = btn.getAttribute('data-filter-category');
+          const active = state.categoryFilter === cat;
+          btn.className = active
+            ? 'filter-cat-btn rounded-full border border-champagne-gold bg-champagne-gold px-4 py-2 text-xs font-semibold text-[#1B0C1E] transition sm:text-sm'
+            : 'filter-cat-btn rounded-full border border-linen-border bg-aubergine-elevated/60 px-4 py-2 text-xs font-medium text-alabaster transition hover:border-champagne-gold/60 sm:text-sm';
+        });
+
+        if (dom.gatheringsFilterBtn) {
+          dom.gatheringsFilterBtn.setAttribute('aria-pressed', String(state.gatheringsOnly));
+          if (state.gatheringsOnly) {
+            dom.gatheringsFilterBtn.className =
+              'inline-flex items-center gap-2 rounded-full border border-champagne-gold bg-champagne-gold/20 px-4 py-2 text-xs font-semibold text-alabaster transition sm:text-sm';
+            if (dom.gatheringsDot) dom.gatheringsDot.className = 'inline-block h-2 w-2 rounded-full bg-champagne-gold';
+          } else {
+            dom.gatheringsFilterBtn.className =
+              'inline-flex items-center gap-2 rounded-full border border-linen-border bg-aubergine-elevated/60 px-4 py-2 text-xs font-medium text-champagne-text transition hover:border-champagne-gold/70 hover:text-alabaster sm:text-sm';
+            if (dom.gatheringsDot) dom.gatheringsDot.className = 'inline-block h-2 w-2 rounded-full bg-mauve';
+          }
+        }
+      }
+
+      function changeItemQty(itemId, delta) {
+        const current = state.bag[itemId] || { qty: 0, note: '', noteOpen: false };
+        const nextQty = Math.max(0, current.qty + delta);
+
+        if (nextQty === 0) {
+          delete state.bag[itemId];
+        } else {
+          state.bag[itemId] = {
+            ...current,
+            qty: nextQty,
+          };
+        }
+
+        if (dom.checkoutValidationMsg) {
+          dom.checkoutValidationMsg.classList.add('hidden');
+        }
+
+        renderMenu();
+        renderBag();
+      }
+
+      function removeItemFromBag(itemId) {
+        if (state.bag[itemId]) {
+          delete state.bag[itemId];
+        }
+        renderMenu();
+        renderBag();
+      }
+
+      function toggleItemNote(itemId) {
+        const current = state.bag[itemId] || { qty: 0, note: '', noteOpen: false };
+        state.bag[itemId] = {
+          ...current,
+          noteOpen: !current.noteOpen,
+        };
+        renderMenu();
+      }
+
+      function updateItemNote(itemId, value) {
+        const current = state.bag[itemId] || { qty: 0, note: '', noteOpen: true };
+        state.bag[itemId] = {
+          ...current,
+          note: value,
+        };
+      }
+
+      function createMenuRowElement(item, index) {
+        const isAr = state.lang === 'ar';
+        const dict = I18N[state.lang];
+        const localized = isAr ? item.ar : item.en;
+        const bagEntry = state.bag[item.id] || { qty: 0, note: '', noteOpen: false };
+
+        const row = document.createElement('article');
+        row.className =
+          'menu-row animate-editorial-item rounded-2xl border border-linen-border bg-aubergine-card/85 p-4 sm:p-5';
+        row.style.animationDelay = `${Math.min(index * 55, 350)}ms`;
+
+        const topFlex = document.createElement('div');
+        topFlex.className = 'flex flex-col justify-between gap-4 sm:flex-row sm:items-center';
+
+        const infoBlock = document.createElement('div');
+        infoBlock.className = 'min-w-0 flex-1';
+
+        const titlePriceLine = document.createElement('div');
+        titlePriceLine.className = 'flex items-baseline justify-between gap-2';
+
+        const titleEl = document.createElement('h3');
+        titleEl.className = `text-base font-bold text-alabaster sm:text-lg ${
+          isAr ? 'font-arBody' : 'font-enDisplay tracking-wide'
+        }`;
+        titleEl.textContent = localized.name;
+
+        const leaderEl = document.createElement('span');
+        leaderEl.className = 'menu-leader hidden sm:inline-block';
+        leaderEl.setAttribute('aria-hidden', 'true');
+
+        const priceEl = document.createElement('span');
+        priceEl.className = 'shrink-0 text-base font-extrabold text-champagne-gold sm:text-lg';
+        priceEl.textContent = `${formatNumber(item.priceSar)} ${dict.currency}`;
+
+        titlePriceLine.appendChild(titleEl);
+        titlePriceLine.appendChild(leaderEl);
+        titlePriceLine.appendChild(priceEl);
+
+        const servingEl = document.createElement('p');
+        servingEl.className = 'mt-1.5 text-xs text-champagne-text sm:text-sm';
+        servingEl.textContent = localized.serving;
+
+        infoBlock.appendChild(titlePriceLine);
+        infoBlock.appendChild(servingEl);
+
+        const controlsBlock = document.createElement('div');
+        controlsBlock.className = 'flex flex-wrap items-center justify-end gap-2.5 sm:shrink-0';
+
+        const noteBtn = document.createElement('button');
+        noteBtn.type = 'button';
+        noteBtn.className =
+          'rounded-xl border border-linen-border bg-aubergine-elevated/70 px-3 py-2 text-xs font-medium text-champagne-text transition hover:border-champagne-gold/60 hover:text-alabaster active:scale-95';
+        noteBtn.textContent = bagEntry.noteOpen ? dict.noteBtnHide : dict.noteBtnShow;
+        noteBtn.addEventListener('click', () => toggleItemNote(item.id));
+
+        controlsBlock.appendChild(noteBtn);
+
+        if (bagEntry.qty > 0) {
+          const stepper = document.createElement('div');
+          stepper.className =
+            'inline-flex items-center overflow-hidden rounded-xl border border-champagne-gold/60 bg-[#1B0C1E]';
+
+          const minusBtn = document.createElement('button');
+          minusBtn.type = 'button';
+          minusBtn.className =
+            'px-3 py-2 text-sm font-bold text-champagne-gold transition hover:bg-aubergine-elevated active:scale-95';
+          minusBtn.setAttribute('aria-label', 'Decrease quantity');
+          minusBtn.textContent = '−';
+          minusBtn.addEventListener('click', () => changeItemQty(item.id, -1));
+
+          const qtyVal = document.createElement('span');
+          qtyVal.className = 'min-w-[2rem] px-2 text-center text-sm font-bold text-alabaster';
+          qtyVal.textContent = formatNumber(bagEntry.qty);
+
+          const plusBtn = document.createElement('button');
+          plusBtn.type = 'button';
+          plusBtn.className =
+            'px-3 py-2 text-sm font-bold text-champagne-gold transition hover:bg-aubergine-elevated active:scale-95';
+          plusBtn.setAttribute('aria-label', 'Increase quantity');
+          plusBtn.textContent = '+';
+          plusBtn.addEventListener('click', () => changeItemQty(item.id, 1));
+
+          stepper.appendChild(minusBtn);
+          stepper.appendChild(qtyVal);
+          stepper.appendChild(plusBtn);
+          controlsBlock.appendChild(stepper);
+        } else {
+          const addBtn = document.createElement('button');
+          addBtn.type = 'button';
+          addBtn.className =
+            'rounded-xl bg-champagne-gold px-4 py-2 text-xs font-bold text-[#1B0C1E] shadow transition hover:bg-[#d8bd94] active:scale-95 sm:text-sm';
+          addBtn.textContent = dict.addBtn;
+          addBtn.addEventListener('click', () => changeItemQty(item.id, 1));
+          controlsBlock.appendChild(addBtn);
+        }
+
+        topFlex.appendChild(infoBlock);
+        topFlex.appendChild(controlsBlock);
+        row.appendChild(topFlex);
+
+        if (bagEntry.noteOpen) {
+          const noteWrap = document.createElement('div');
+          noteWrap.className = 'mt-3.5 border-t border-linen-border pt-3';
+
+          const noteInput = document.createElement('input');
+          noteInput.type = 'text';
+          noteInput.value = bagEntry.note || '';
+          noteInput.placeholder = localized.notePlaceholder;
+          noteInput.className =
+            'w-full rounded-xl border border-linen-border bg-[#1B0C1E] px-3.5 py-2 text-xs text-alabaster placeholder-champagne-text/45 outline-none transition focus:border-champagne-gold sm:text-sm';
+          noteInput.addEventListener('input', (e) => {
+            updateItemNote(item.id, e.target.value);
+            if ((state.bag[item.id] && state.bag[item.id].qty) > 0) {
+              renderBag();
+            }
+          });
+
+          noteWrap.appendChild(noteInput);
+          row.appendChild(noteWrap);
+        }
+
+        return row;
+      }
+
+      function renderMenu() {
+        const dict = I18N[state.lang];
+        updateFilterButtonsUI();
+
+        const matchesFilter = (item) => {
+          const catMatch = state.categoryFilter === 'all' || item.category === state.categoryFilter;
+          const sizeMatch = !state.gatheringsOnly || item.largeGathering;
+          return catMatch && sizeMatch;
+        };
+
+        const puddings = MENU_ITEMS.filter((i) => i.category === 'puddings' && matchesFilter(i));
+        const trifles = MENU_ITEMS.filter((i) => i.category === 'trifles' && matchesFilter(i));
+
+        if (dom.puddingsList) {
+          dom.puddingsList.innerHTML = '';
+          puddings.forEach((item, idx) => {
+            dom.puddingsList.appendChild(createMenuRowElement(item, idx));
+          });
+        }
+
+        if (dom.triflesList) {
+          dom.triflesList.innerHTML = '';
+          trifles.forEach((item, idx) => {
+            dom.triflesList.appendChild(createMenuRowElement(item, idx));
+          });
+        }
+
+        if (dom.puddingsCountBadge) {
+          dom.puddingsCountBadge.textContent = dict.itemCountSuffix(puddings.length);
+        }
+        if (dom.triflesCountBadge) {
+          dom.triflesCountBadge.textContent = dict.itemCountSuffix(trifles.length);
+        }
+
+        if (dom.sectionPuddings) {
+          dom.sectionPuddings.classList.toggle('hidden', puddings.length === 0);
+        }
+        if (dom.sectionTrifles) {
+          dom.sectionTrifles.classList.toggle('hidden', trifles.length === 0);
+        }
+        if (dom.emptyFilterState) {
+          dom.emptyFilterState.classList.toggle('hidden', puddings.length + trifles.length > 0);
+        }
+      }
+
+      function renderBag() {
+        const isAr = state.lang === 'ar';
+        const dict = I18N[state.lang];
+
+        let totalQty = 0;
+        let subtotalSar = 0;
+        const activeEntries = [];
+
+        MENU_ITEMS.forEach((item) => {
+          const entry = state.bag[item.id];
+          if (entry && entry.qty > 0) {
+            totalQty += entry.qty;
+            subtotalSar += entry.qty * item.priceSar;
+            activeEntries.push({ item, entry });
+          }
+        });
+
+        if (dom.bagCountBadge) {
+          dom.bagCountBadge.textContent = formatNumber(totalQty);
+        }
+        if (dom.bagTotalAmount) {
+          dom.bagTotalAmount.textContent = formatNumber(subtotalSar);
+        }
+        if (dom.drawerSubtotalValue) {
+          dom.drawerSubtotalValue.textContent = formatNumber(subtotalSar);
+        }
+
+        if (!dom.bagItemsContainer || !dom.emptyBagNotice) return;
+
+        dom.bagItemsContainer.innerHTML = '';
+        dom.emptyBagNotice.classList.toggle('hidden', activeEntries.length > 0);
+
+        activeEntries.forEach(({ item, entry }) => {
+          const localized = isAr ? item.ar : item.en;
+          const lineTotal = item.priceSar * entry.qty;
+
+          const card = document.createElement('div');
+          card.className = 'rounded-xl border border-linen-border bg-aubergine-card/90 p-3.5';
+
+          const top = document.createElement('div');
+          top.className = 'flex items-start justify-between gap-3';
+
+          const details = document.createElement('div');
+          const nameEl = document.createElement('p');
+          nameEl.className = 'text-sm font-bold text-alabaster';
+          nameEl.textContent = localized.name;
+
+          const subEl = document.createElement('p');
+          subEl.className = 'mt-0.5 text-xs text-champagne-text';
+          subEl.textContent = `${localized.serving} • ${formatNumber(item.priceSar)} ${dict.currency}`;
+
+          details.appendChild(nameEl);
+          details.appendChild(subEl);
+
+          if (entry.note && entry.note.trim()) {
+            const noteBadge = document.createElement('p');
+            noteBadge.className = 'mt-1.5 rounded-lg bg-[#1B0C1E] px-2.5 py-1 text-xs text-champagne-gold';
+            noteBadge.textContent = entry.note.trim();
+            details.appendChild(noteBadge);
+          }
+
+          const rightSide = document.createElement('div');
+          rightSide.className = 'flex flex-col items-end gap-2';
+
+          const linePriceEl = document.createElement('span');
+          linePriceEl.className = 'text-sm font-extrabold text-champagne-gold';
+          linePriceEl.textContent = `${formatNumber(lineTotal)} ${dict.currency}`;
+
+          const actionsRow = document.createElement('div');
+          actionsRow.className = 'flex items-center gap-2';
+
+          const stepper = document.createElement('div');
+          stepper.className = 'inline-flex items-center rounded-lg border border-linen-border bg-[#1B0C1E]';
+
+          const decBtn = document.createElement('button');
+          decBtn.type = 'button';
+          decBtn.className = 'px-2.5 py-1 text-xs font-bold text-champagne-gold hover:bg-aubergine-elevated';
+          decBtn.textContent = '−';
+          decBtn.addEventListener('click', () => changeItemQty(item.id, -1));
+
+          const qSpan = document.createElement('span');
+          qSpan.className = 'px-2 text-xs font-bold text-alabaster';
+          qSpan.textContent = formatNumber(entry.qty);
+
+          const incBtn = document.createElement('button');
+          incBtn.type = 'button';
+          incBtn.className = 'px-2.5 py-1 text-xs font-bold text-champagne-gold hover:bg-aubergine-elevated';
+          incBtn.textContent = '+';
+          incBtn.addEventListener('click', () => changeItemQty(item.id, 1));
+
+          stepper.appendChild(decBtn);
+          stepper.appendChild(qSpan);
+          stepper.appendChild(incBtn);
+
+          const removeBtn = document.createElement('button');
+          removeBtn.type = 'button';
+          removeBtn.className =
+            'rounded-lg border border-linen-border bg-[#1B0C1E] px-2.5 py-1 text-[11px] font-medium text-champagne-text transition hover:border-rose-400/60 hover:text-rose-200';
+          removeBtn.textContent = dict.removeBtn;
+          removeBtn.addEventListener('click', () => removeItemFromBag(item.id));
+
+          actionsRow.appendChild(stepper);
+          actionsRow.appendChild(removeBtn);
+
+          rightSide.appendChild(linePriceEl);
+          rightSide.appendChild(actionsRow);
+
+          top.appendChild(details);
+          top.appendChild(rightSide);
+          card.appendChild(top);
+          dom.bagItemsContainer.appendChild(card);
+        });
+      }
+
+      function setDrawerOpen(open) {
+        state.drawerOpen = open;
+        if (!dom.bagDrawer || !dom.bagDrawerBackdrop) return;
+
+        if (open) {
+          dom.bagDrawerBackdrop.classList.remove('pointer-events-none', 'opacity-0');
+          dom.bagDrawerBackdrop.classList.add('pointer-events-auto', 'opacity-100');
+          dom.bagDrawer.classList.remove('is-closed');
+          dom.bagDrawer.classList.add('is-open');
+          document.body.style.overflow = 'hidden';
+        } else {
+          dom.bagDrawerBackdrop.classList.remove('pointer-events-auto', 'opacity-100');
+          dom.bagDrawerBackdrop.classList.add('pointer-events-none', 'opacity-0');
+          dom.bagDrawer.classList.remove('is-open');
+          dom.bagDrawer.classList.add('is-closed');
+          document.body.style.overflow = '';
+        }
+      }
+
+      function handleSendWhatsappOrder() {
+        const isAr = state.lang === 'ar';
+        const dict = I18N[state.lang];
+
+        const activeEntries = [];
+        let subtotalSar = 0;
+
+        MENU_ITEMS.forEach((item) => {
+          const entry = state.bag[item.id];
+          if (entry && entry.qty > 0) {
+            subtotalSar += entry.qty * item.priceSar;
+            activeEntries.push({ item, entry });
+          }
+        });
+
+        if (activeEntries.length === 0) {
+          if (dom.checkoutValidationMsg) {
+            dom.checkoutValidationMsg.textContent = dict.errEmptyBag;
+            dom.checkoutValidationMsg.classList.remove('hidden');
+          }
+          return;
+        }
+
+        const nameVal = dom.customerName ? dom.customerName.value.trim() : '';
+        const districtVal = dom.customerDistrict ? dom.customerDistrict.value.trim() : '';
+
+        if (!nameVal || !districtVal) {
+          if (dom.checkoutValidationMsg) {
+            dom.checkoutValidationMsg.textContent = dict.errMissingFields;
+            dom.checkoutValidationMsg.classList.remove('hidden');
+          }
+          return;
+        }
+
+        if (dom.checkoutValidationMsg) {
+          dom.checkoutValidationMsg.classList.add('hidden');
+        }
+
+        const cityVal = dom.customerCity ? dom.customerCity.value : 'abha';
+        const prefVal = dom.deliveryPref ? dom.deliveryPref.value : 'today';
+        const generalNoteVal = dom.orderGeneralNote ? dom.orderGeneralNote.value.trim() : '';
+
+        const cityLabel =
+          cityVal === 'khamis'
+            ? isAr
+              ? 'خميس مشيط'
+              : 'Khamis Mushait'
+            : isAr
+            ? 'أبها'
+            : 'Abha';
+
+        const prefLabel =
+          prefVal === 'preorder'
+            ? isAr
+              ? 'طلب مسبق لمناسبة'
+              : 'Scheduled Pre-Order'
+            : isAr
+            ? 'توصيل اليوم'
+            : 'Today';
+
+        const lines = [];
+
+        if (isAr) {
+          lines.push('✨ *طلب جديد — سويت بيريز (SWEET BERRIES)* ✨');
+          lines.push('━━━━━━━━━━━━━━━━━━━━');
+          lines.push(`👤 *الاسم:* ${nameVal}`);
+          lines.push(`📍 *المدينة:* ${cityLabel}`);
+          lines.push(`🏘️ *الحي:* ${districtVal}`);
+          lines.push(`🕒 *وقت التوصيل:* ${prefLabel}`);
+          lines.push('━━━━━━━━━━━━━━━━━━━━');
+          lines.push('🍮 *الأصناف المطلوبة:*');
+
+          activeEntries.forEach(({ item, entry }, idx) => {
+            const linePrice = item.priceSar * entry.qty;
+            lines.push(`${idx + 1}. ${item.ar.name} × ${entry.qty} — *${linePrice} ريال*`);
+            lines.push(`   (${item.ar.serving})`);
+            if (entry.note && entry.note.trim()) {
+              lines.push(`   📝 ملاحظة الصنف: ${entry.note.trim()}`);
+            }
+          });
+
+          if (generalNoteVal) {
+            lines.push('━━━━━━━━━━━━━━━━━━━━');
+            lines.push(`📌 *ملاحظات إضافية:* ${generalNoteVal}`);
+          }
+
+          lines.push('━━━━━━━━━━━━━━━━━━━━');
+          lines.push(`💰 *المجموع الفرعي:* ${subtotalSar} ريال`);
+        } else {
+          lines.push('✨ *NEW ORDER — SWEET BERRIES* ✨');
+          lines.push('━━━━━━━━━━━━━━━━━━━━');
+          lines.push(`👤 *Name:* ${nameVal}`);
+          lines.push(`📍 *City:* ${cityLabel}`);
+          lines.push(`🏘️ *District:* ${districtVal}`);
+          lines.push(`🕒 *Delivery:* ${prefLabel}`);
+          lines.push('━━━━━━━━━━━━━━━━━━━━');
+          lines.push('🍮 *Items:*');
+
+          activeEntries.forEach(({ item, entry }, idx) => {
+            const linePrice = item.priceSar * entry.qty;
+            lines.push(`${idx + 1}. ${item.en.name} × ${entry.qty} — *${linePrice} SAR*`);
+            lines.push(`   (${item.en.serving})`);
+            if (entry.note && entry.note.trim()) {
+              lines.push(`   📝 Item Note: ${entry.note.trim()}`);
+            }
+          });
+
+          if (generalNoteVal) {
+            lines.push('━━━━━━━━━━━━━━━━━━━━');
+            lines.push(`📌 *Notes:* ${generalNoteVal}`);
+          }
+
+          lines.push('━━━━━━━━━━━━━━━━━━━━');
+          lines.push(`💰 *Subtotal:* ${subtotalSar} SAR`);
+        }
+
+        const encodedText = encodeURIComponent(lines.join('\n'));
+        const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodedText}`;
+        window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+      }
+
+      function handleCopyPhone() {
+        const dict = I18N[state.lang];
+        try {
+          if (navigator.clipboard && window.isSecureContext) {
+            navigator.clipboard.writeText(DISPLAY_PHONE).then(() => {
+              showToast(dict.copiedToast);
+            });
+          } else {
+            const tempInput = document.createElement('input');
+            tempInput.value = DISPLAY_PHONE;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+            showToast(dict.copiedToast);
+          }
+        } catch (_e) {
+          showToast(dict.copiedToast);
+        }
+      }
+
+      function bindEvents() {
+        if (dom.langToggleBtn) {
+          dom.langToggleBtn.addEventListener('click', () => {
+            state.lang = state.lang === 'ar' ? 'en' : 'ar';
+            applyLanguage();
+          });
+        }
+
+        document.querySelectorAll('.filter-cat-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.categoryFilter = btn.getAttribute('data-filter-category') || 'all';
+            renderMenu();
+          });
+        });
+
+        if (dom.gatheringsFilterBtn) {
+          dom.gatheringsFilterBtn.addEventListener('click', () => {
+            state.gatheringsOnly = !state.gatheringsOnly;
+            renderMenu();
+          });
+        }
+
+        if (dom.resetFiltersBtn) {
+          dom.resetFiltersBtn.addEventListener('click', () => {
+            state.categoryFilter = 'all';
+            state.gatheringsOnly = false;
+            renderMenu();
+          });
+        }
+
+        if (dom.openBagBtn) {
+          dom.openBagBtn.addEventListener('click', () => setDrawerOpen(true));
+        }
+
+        if (dom.closeBagBtn) {
+          dom.closeBagBtn.addEventListener('click', () => setDrawerOpen(false));
+        }
+
+        if (dom.bagDrawerBackdrop) {
+          dom.bagDrawerBackdrop.addEventListener('click', () => setDrawerOpen(false));
+        }
+
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape' && state.drawerOpen) {
+            setDrawerOpen(false);
+          }
+        });
+
+        if (dom.sendWhatsappOrderBtn) {
+          dom.sendWhatsappOrderBtn.addEventListener('click', handleSendWhatsappOrder);
+        }
+
+        if (dom.copyPhoneBtn) {
+          dom.copyPhoneBtn.addEventListener('click', handleCopyPhone);
+        }
+      }
+
+      bindEvents();
+      applyLanguage();
+    })();
+  </script>
+</body>
+</html>
